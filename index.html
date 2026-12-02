@@ -1,12 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
- <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#08090e">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090e">
+<link rel="manifest" href="/manifest.json">
 <title>ORVEX MOVIES | Entertainment</title>
 
 <style>
@@ -47,7 +46,6 @@ nav button{
  background:#ed1745;color:white;border:0;
  padding:10px 14px;border-radius:5px;font-weight:bold
 }
-
 .hero{
  padding:65px 6%;min-height:330px;
  background:linear-gradient(90deg,#08090ef5 0%,#08090ebd 55%,#08090e55 100%),
@@ -64,14 +62,12 @@ nav button{
  border-radius:5px;margin-top:20px;font-weight:bold
 }
 .action:hover,nav button:hover{background:#bd1035}
-
 .search{padding:18px 5% 10px}
 .search input{
  width:100%;padding:15px;background:#151722;color:white;
  border:1px solid #303344;border-radius:7px;font-size:14px
 }
 .search input:focus{outline:1px solid #ed1745}
-
 .filters{
  padding:8px 5% 20px;display:flex;gap:10px;flex-wrap:wrap;
  align-items:center
@@ -81,12 +77,12 @@ nav button{
  background:#151722;color:white;border:1px solid #303344;
  padding:11px;border-radius:6px;min-width:180px
 }
-
 .section{padding:18px 5% 30px}
 .section h2{
  font-size:20px;border-left:4px solid #ed1745;
  padding-left:11px;margin-bottom:18px
 }
+.section-intro{color:#999;font-size:12px;margin:-8px 0 15px 15px;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .card{
  background:#151722;border:1px solid #242735;
@@ -115,7 +111,15 @@ nav button{
 .card button.secondary{background:#303443}
 .card button:hover{opacity:.85}
 .message{color:#aaa;font-size:13px;line-height:1.6;grid-column:1/-1}
-
+.tmdb-label{
+ display:inline-block;margin-top:7px;color:#70c5ff;
+ font-size:10px;background:#152536;padding:4px 7px;border-radius:4px
+}
+.tmdb-link{
+ display:inline-block;text-decoration:none;font-size:11px;
+ padding:9px 10px;margin:10px 5px 10px 0;
+ border-radius:5px;background:#303443;color:white
+}
 #authPanel{display:none;padding:22px 5%}
 .authBox{
  max-width:430px;margin:auto;background:#151722;
@@ -131,7 +135,6 @@ nav button{
  padding:11px 15px;border:0;border-radius:5px;
  background:#ed1745;color:white;margin:5px 5px 5px 0
 }
-
 #player{
  display:none;position:fixed;inset:0;background:#000e;
  z-index:30;overflow:auto;padding:15px
@@ -171,8 +174,6 @@ nav button{
  font-size:13px;font-weight:bold
 }
 .quality-note{font-size:11px;color:#999;margin-top:10px;line-height:1.5}
-
-/* Series episode section */
 #seriesEpisodes{
  display:none;margin-top:20px;padding:15px;
  background:#1b2030;border:1px solid #303849;border-radius:8px
@@ -194,14 +195,12 @@ nav button{
 }
 .episode-item button:hover{background:#bd1035}
 #episodeNow{color:#ed1745;font-size:12px;margin-top:12px}
-
 footer{
  text-align:center;background:#10121b;padding:28px 15px;
  color:#999;font-size:12px;border-top:1px solid #252735
 }
 .footer-brand{font-weight:900;letter-spacing:2px;color:white;font-size:17px}
 .footer-brand span{color:#ed1745}
-
 @media(max-width:600px){
  header{padding:12px 4%}
  .brand-name{font-size:16px}
@@ -223,7 +222,6 @@ footer{
 </head>
 
 <body>
-
 <header>
 <a class="brand" href="#home">
  <span class="brand-mark"></span>
@@ -267,26 +265,13 @@ footer{
 <label for="categoryFilter">Browse category:</label>
 <select id="categoryFilter" onchange="filterTitles()">
 <option value="">All Categories</option>
-<option>Action</option>
-<option>Adventure</option>
-<option>Animation</option>
-<option>Anime</option>
-<option>Comedy</option>
-<option>Crime</option>
-<option>Documentary</option>
-<option>Drama</option>
-<option>Family</option>
-<option>Fantasy</option>
-<option>Horror</option>
-<option>K-Drama</option>
-<option>Mystery</option>
-<option>Romance</option>
-<option>Sci-Fi</option>
-<option>Thriller</option>
-<option>War</option>
-<option>Western</option>
-<option>General</option>
-<option>Other</option>
+<option>Action</option><option>Adventure</option><option>Animation</option>
+<option>Anime</option><option>Comedy</option><option>Crime</option>
+<option>Documentary</option><option>Drama</option><option>Family</option>
+<option>Fantasy</option><option>Horror</option><option>K-Drama</option>
+<option>Mystery</option><option>Romance</option><option>Sci-Fi</option>
+<option>Thriller</option><option>War</option><option>Western</option>
+<option>General</option><option>Other</option>
 </select>
 </div>
 
@@ -300,18 +285,26 @@ footer{
 <div class="grid" id="seriesGrid"><p class="message">Loading series...</p></div>
 </section>
 
+<section class="section" id="tmdbMovies">
+<h2>Discover Movies</h2>
+<p class="section-intro">Trending and popular movie discoveries from TMDB.</p>
+<div class="grid" id="tmdbMovieGrid"><p class="message">Loading movie discoveries...</p></div>
+</section>
+
+<section class="section" id="tmdbSeries">
+<h2>Discover TV Series</h2>
+<p class="section-intro">Explore trending and popular television series.</p>
+<div class="grid" id="tmdbSeriesGrid"><p class="message">Loading series discoveries...</p></div>
+</section>
+
 <section class="section" id="watchlist">
 <h2>My Watchlist</h2>
-<div class="grid" id="watchlistGrid">
-<p class="message">Login to see your watchlist.</p>
-</div>
+<div class="grid" id="watchlistGrid"><p class="message">Login to see your watchlist.</p></div>
 </section>
 
 <section class="section" id="continue">
 <h2>Continue Watching</h2>
-<div class="grid" id="continueGrid">
-<p class="message">Login to see your viewing progress.</p>
-</div>
+<div class="grid" id="continueGrid"><p class="message">Login to see your viewing progress.</p></div>
 </section>
 
 <div id="player">
@@ -323,20 +316,13 @@ footer{
  </div>
  <button id="close" onclick="closePlayer()">Close Player</button>
 </div>
-
 <h2 id="playerTitle"></h2>
 <p id="playerDescription"></p>
-
 <video id="video" controls playsinline preload="none"></video>
- <button id="subtitleToggle" onclick="toggleSubtitles()" style="display:none;margin-top:10px;">
-  Subtitles: OFF
- </button>
-<iframe id="youtubeFrame"
- title="YouTube episode player"
+<button id="subtitleToggle" onclick="toggleSubtitles()" style="display:none;margin-top:10px;">Subtitles: OFF</button>
+<iframe id="youtubeFrame" title="YouTube episode player"
  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
- referrerpolicy="strict-origin-when-cross-origin"
- allowfullscreen></iframe>
-
+ referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 <div class="player-controls" id="movieControls">
 <label for="qualitySelect">Video quality:</label>
 <select id="qualitySelect" onchange="changeQuality()"></select>
@@ -344,7 +330,6 @@ footer{
 <button id="forwardButton" onclick="seekVideo(10)">10s ⏩</button>
 <a id="downloadButton" class="download" href="#" download>Download</a>
 </div>
-
 <div id="seriesEpisodes">
 <h3 class="series-heading">Episodes</h3>
 <div class="series-tools">
@@ -354,25 +339,21 @@ footer{
 <div id="episodeList"></div>
 <p id="episodeNow"></p>
 </div>
-
-<p class="quality-note" id="playerNote">
-Only available video qualities are shown. Playback and downloads depend on the authorized video source.
-</p>
+<p class="quality-note" id="playerNote">Only available video qualities are shown. Playback and downloads depend on the authorized video source.</p>
 </div>
 </div>
 
 <footer>
 <p class="footer-brand">ORVEX <span>MOVIES</span></p>
 <p style="margin-top:8px">MOVIES • TV SERIES • ENTERTAINMENT</p>
+<p style="margin-top:10px">Movie and TV discovery data provided by TMDB. ORVEX MOVIES is not endorsed or certified by TMDB.</p>
 <p style="margin-top:10px">© 2026 ORVEX MOVIES</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL="https://dfoxaomvdsrylreiqaum.supabase.co";
 const SUPABASE_KEY="sb_publishable_oMRvFbAXw15r_RlBw_jSxQ_Z1QVEP4d";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let allTitles=[];
@@ -397,10 +378,8 @@ function youtubeID(value){
   if(url.hostname==="youtu.be"){
    id=url.pathname.split("/").filter(Boolean)[0]||"";
   }else if(
-   url.hostname==="youtube.com"||
-   url.hostname==="www.youtube.com"||
-   url.hostname==="m.youtube.com"||
-   url.hostname==="youtube-nocookie.com"||
+   url.hostname==="youtube.com"||url.hostname==="www.youtube.com"||
+   url.hostname==="m.youtube.com"||url.hostname==="youtube-nocookie.com"||
    url.hostname==="www.youtube-nocookie.com"
   ){
    if(url.pathname==="/watch")id=url.searchParams.get("v")||"";
@@ -422,9 +401,7 @@ function showAuth(){
  document.getElementById("authPanel").style.display="block";
  document.getElementById("authPanel").scrollIntoView();
 }
-function hideAuth(){
- document.getElementById("authPanel").style.display="none";
-}
+function hideAuth(){document.getElementById("authPanel").style.display="none";}
 
 async function registerViewer(){
  const email=document.getElementById("authEmail").value.trim();
@@ -436,20 +413,14 @@ async function registerViewer(){
  setMessage("authMessage","Creating your account...");
  const {data,error}=await db.auth.signUp({email,password});
  if(error){setMessage("authMessage",error.message);return;}
- if(data.session){
-  setMessage("authMessage","Account created successfully!");
- }else{
-  setMessage("authMessage","Account created. Check your email for a confirmation link before logging in.");
- }
+ if(data.session)setMessage("authMessage","Account created successfully!");
+ else setMessage("authMessage","Account created. Check your email for a confirmation link before logging in.");
 }
 
 async function loginViewer(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
- if(!email||!password){
-  setMessage("authMessage","Enter your email and password.");
-  return;
- }
+ if(!email||!password){setMessage("authMessage","Enter your email and password.");return;}
  setMessage("authMessage","Logging in...");
  const {error}=await db.auth.signInWithPassword({email,password});
  if(error){setMessage("authMessage",error.message);return;}
@@ -463,9 +434,8 @@ async function loadTitles(){
  const movieGrid=document.getElementById("movieGrid");
  const seriesGrid=document.getElementById("seriesGrid");
  try{
-  const {data,error}=await db.from("titles")
-   .select("*").eq("status","published")
-   .order("created_at",{ascending:false});
+  const {data,error}=await db.from("titles").select("*")
+   .eq("status","published").order("created_at",{ascending:false});
   if(error)throw error;
   allTitles=data||[];
   renderTitles();
@@ -480,9 +450,8 @@ function makeCards(items,mode="normal"){
  if(!items.length)return '<p class="message">Nothing to show yet.</p>';
  return items.map(item=>{
   const poster=safeURL(item.poster_url);
-  const image=poster
-   ? `<img src="${escapeHTML(poster)}" alt="" loading="lazy">`
-   : `<div class="no-poster">ORVEX MOVIES</div>`;
+  const image=poster?`<img src="${escapeHTML(poster)}" alt="" loading="lazy">`:
+   `<div class="no-poster">ORVEX MOVIES</div>`;
   const category=item.category||"General";
   let buttons="";
   if(mode==="watchlist"){
@@ -494,50 +463,34 @@ function makeCards(items,mode="normal"){
    buttons=`<button onclick="openTitle('${item.id}')">${item.content_type==="series"?"View Series":"View Movie"}</button>
    <button class="secondary" onclick="addWatchlist('${item.id}')">+ Watchlist</button>`;
   }
-  return `<div class="card">
-   ${image}
-   <div class="info">
-    <h3>${escapeHTML(item.title)}</h3>
-    <p>${escapeHTML(item.release_year||"")} • ${escapeHTML(item.content_type)}</p>
-    <span class="category-tag">${escapeHTML(category)}</span>
-    ${buttons}
-   </div>
-  </div>`;
+  return `<div class="card">${image}<div class="info">
+   <h3>${escapeHTML(item.title)}</h3>
+   <p>${escapeHTML(item.release_year||"")} • ${escapeHTML(item.content_type)}</p>
+   <span class="category-tag">${escapeHTML(category)}</span>${buttons}
+  </div></div>`;
  }).join("");
 }
 
 function renderTitles(){
  const query=document.getElementById("search").value.toLowerCase().trim();
  const category=document.getElementById("categoryFilter").value.toLowerCase();
-
  const matches=allTitles.filter(item=>{
   const titleMatch=String(item.title||"").toLowerCase().includes(query);
   const descriptionMatch=String(item.description||"").toLowerCase().includes(query);
-  const categoryMatch=!category||
-   String(item.category||"General").toLowerCase()===category;
+  const categoryMatch=!category||String(item.category||"General").toLowerCase()===category;
   return (titleMatch||descriptionMatch)&&categoryMatch;
  });
-
- document.getElementById("movieGrid").innerHTML=
-  makeCards(matches.filter(x=>x.content_type==="movie"));
- document.getElementById("seriesGrid").innerHTML=
-  makeCards(matches.filter(x=>x.content_type==="series"));
+ document.getElementById("movieGrid").innerHTML=makeCards(matches.filter(x=>x.content_type==="movie"));
+ document.getElementById("seriesGrid").innerHTML=makeCards(matches.filter(x=>x.content_type==="series"));
 }
-
 function filterTitles(){renderTitles();}
 
 async function addWatchlist(titleId){
- if(!currentUser){
-  alert("Please login to save titles to your watchlist.");
-  showAuth();return;
- }
- const {data:existing}=await db.from("watchlist")
-  .select("id").eq("user_id",currentUser.id)
-  .eq("title_id",titleId).maybeSingle();
+ if(!currentUser){alert("Please login to save titles to your watchlist.");showAuth();return;}
+ const {data:existing}=await db.from("watchlist").select("id")
+  .eq("user_id",currentUser.id).eq("title_id",titleId).maybeSingle();
  if(existing){alert("This title is already in your watchlist.");return;}
- const {error}=await db.from("watchlist").insert({
-  user_id:currentUser.id,title_id:titleId
- });
+ const {error}=await db.from("watchlist").insert({user_id:currentUser.id,title_id:titleId});
  if(error){alert("Could not add to watchlist: "+error.message);return;}
  alert("Added to My Watchlist!");
  await loadPersonalSections();
@@ -545,8 +498,8 @@ async function addWatchlist(titleId){
 
 async function removeWatchlist(titleId){
  if(!currentUser)return;
- const {error}=await db.from("watchlist")
-  .delete().eq("user_id",currentUser.id).eq("title_id",titleId);
+ const {error}=await db.from("watchlist").delete()
+  .eq("user_id",currentUser.id).eq("title_id",titleId);
  if(error){alert("Could not remove item: "+error.message);return;}
  await loadPersonalSections();
 }
@@ -564,27 +517,84 @@ async function loadPersonalSections(){
    .select("title_id").eq("user_id",currentUser.id);
   if(watchError)throw watchError;
   const watchIds=(watchData||[]).map(x=>x.title_id);
-  watchGrid.innerHTML=makeCards(
-   allTitles.filter(x=>watchIds.includes(x.id)),"watchlist"
-  );
+  watchGrid.innerHTML=makeCards(allTitles.filter(x=>watchIds.includes(x.id)),"watchlist");
 
   const {data:progressData,error:progressError}=await db.from("watch_progress")
    .select("title_id,position_seconds,duration_seconds,updated_at")
-   .eq("user_id",currentUser.id)
-   .order("updated_at",{ascending:false});
+    .eq("user_id",currentUser.id).order("updated_at",{ascending:false});
   if(progressError)throw progressError;
-
-  const progressTitles=(progressData||[])
-   .filter(x=>x.position_seconds>0)
-   .map(progress=>{
-    const title=allTitles.find(x=>x.id===progress.title_id);
-    return title?{...title,progress:progress.position_seconds}:null;
-   }).filter(Boolean);
-
+  const progressTitles=(progressData||[]).filter(x=>x.position_seconds>0).map(progress=>{
+   const title=allTitles.find(x=>x.id===progress.title_id);
+   return title?{...title,progress:progress.position_seconds}:null;
+  }).filter(Boolean);
   continueGrid.innerHTML=makeCards(progressTitles,"continue");
  }catch(error){
   watchGrid.innerHTML='<p class="message">Unable to load watchlist: '+escapeHTML(error.message)+'</p>';
   continueGrid.innerHTML='<p class="message">Unable to load progress.</p>';
+ }
+}
+
+/* TMDB discovery */
+const TMDB_IMAGE_BASE="https://image.tmdb.org/t/p/w342";
+
+async function getTMDB(type,media,windowName){
+ const params=new URLSearchParams({type,media});
+ if(windowName)params.set("window",windowName);
+ const response=await fetch("/api/tmdb?"+params.toString());
+ if(!response.ok)throw new Error("TMDB request failed ("+response.status+")");
+ const result=await response.json();
+ if(result.error)throw new Error(result.error);
+ return Array.isArray(result)?result:(result.results||result.data?.results||[]);
+}
+
+function makeTMDBCards(items,media){
+ if(!items.length)return '<p class="message">No discoveries available right now.</p>';
+ return items.map(item=>{
+  const title=item.title||item.name||"Untitled";
+  const date=item.release_date||item.first_air_date||"";
+  const year=date?date.slice(0,4):"Release date unavailable";
+  const poster=item.poster_path?TMDB_IMAGE_BASE+item.poster_path:"";
+  const image=poster?
+   `<img src="${escapeHTML(poster)}" alt="${escapeHTML(title)} poster" loading="lazy">`:
+   `<div class="no-poster">POSTER UNAVAILABLE</div>`;
+  const tmdbURL="https://www.themoviedb.org/"+(media==="tv"?"tv/":"movie/")+encodeURIComponent(item.id);
+  const overview=item.overview||"No description is available.";
+  return `<div class="card">
+   ${image}
+   <div class="info">
+    <h3>${escapeHTML(title)}</h3>
+    <p>${escapeHTML(year)} • ${media==="tv"?"TV Series":"Movie"}</p>
+    <p style="margin-top:7px">${escapeHTML(overview.slice(0,145))}${overview.length>145?"…":""}</p>
+    <span class="tmdb-label">TMDB DISCOVERY</span><br>
+    <a class="tmdb-link" href="${tmdbURL}" target="_blank" rel="noopener noreferrer">View details</a>
+   </div>
+  </div>`;
+ }).join("");
+ }
+
+async function loadTMDBDiscoveries(){
+ const movieGrid=document.getElementById("tmdbMovieGrid");
+ const seriesGrid=document.getElementById("tmdbSeriesGrid");
+ try{
+  const results=await Promise.all([
+   getTMDB("trending","movie","week"),
+   getTMDB("popular","movie"),
+   getTMDB("trending","tv","week"),
+   getTMDB("popular","tv")
+  ]);
+
+  const movies=[...results[0],...results[1]];
+  const series=[...results[2],...results[3]];
+
+  const uniqueMovies=[...new Map(movies.map(x=>[x.id,x])).values()];
+  const uniqueSeries=[...new Map(series.map(x=>[x.id,x])).values()];
+
+  movieGrid.innerHTML=makeTMDBCards(uniqueMovies.slice(0,12),"movie");
+  seriesGrid.innerHTML=makeTMDBCards(uniqueSeries.slice(0,12),"tv");
+ }catch(error){
+  console.error("TMDB discovery error:",error);
+  movieGrid.innerHTML='<p class="message">Movie discoveries could not load. Please try again later.</p>';
+  seriesGrid.innerHTML='<p class="message">TV discoveries could not load. Please try again later.</p>';
  }
 }
 
@@ -596,8 +606,7 @@ function getVideoQualities(item){
   {label:"480p",url:item.video_url_480p},
   {label:"720p",url:item.video_url_720p||item.video_url}
  ];
- return sources.map(s=>({label:s.label,url:safeURL(s.url)}))
-  .filter(s=>s.url);
+ return sources.map(s=>({label:s.label,url:safeURL(s.url)})).filter(s=>s.url);
 }
 
 function showMP4Player(url,restoreTime=0,wasPlaying=false){
@@ -605,7 +614,6 @@ function showMP4Player(url,restoreTime=0,wasPlaying=false){
  const frame=document.getElementById("youtubeFrame");
  const safe=safeURL(url);
  if(!safe)return;
-
  frame.style.display="none";
  frame.src="about:blank";
  video.style.display="block";
@@ -614,66 +622,46 @@ function showMP4Player(url,restoreTime=0,wasPlaying=false){
  video.src=safe;
  video.querySelectorAll("track").forEach(track=>track.remove());
 
-const subtitleURL=safeURL(
- currentEpisode?.subtitle_url || currentTitle?.subtitle_url
-);
+ const subtitleURL=safeURL(currentEpisode?.subtitle_url||currentTitle?.subtitle_url);
+ const subtitleButton=document.getElementById("subtitleToggle");
+ if(subtitleURL){
+  const track=document.createElement("track");
+  track.kind="subtitles";track.label="English";track.srclang="en";track.src=subtitleURL;
+  video.appendChild(track);
+  subtitleButton.style.display="inline-block";
+  subtitleButton.textContent="Subtitles: OFF";
+ }else subtitleButton.style.display="none";
 
-const subtitleButton=document.getElementById("subtitleToggle");
-
-if(subtitleURL){
- const track=document.createElement("track");
- track.kind="subtitles";
- track.label="English";
- track.srclang="en";
- track.src=subtitleURL;
- video.appendChild(track);
- subtitleButton.style.display="inline-block";
- subtitleButton.textContent="Subtitles: OFF";
-}else{
- subtitleButton.style.display="none";
- }
  video.load();
-
  document.getElementById("rewindButton").style.display="inline-block";
  document.getElementById("forwardButton").style.display="inline-block";
  document.getElementById("downloadButton").style.display="inline-block";
  document.getElementById("downloadButton").href=safe;
 
  video.addEventListener("loadedmetadata",function restore(){
-  if(restoreTime>0&&Number.isFinite(video.duration)){
-   video.currentTime=Math.min(restoreTime,video.duration);
-  }
+  if(restoreTime>0&&Number.isFinite(video.duration))video.currentTime=Math.min(restoreTime,video.duration);
   if(wasPlaying)video.play().catch(()=>{});
  },{once:true});
 }
+
 function toggleSubtitles(){
  const video=document.getElementById("video");
  const tracks=video.textTracks;
  const button=document.getElementById("subtitleToggle");
-
  if(!tracks.length)return;
-
  const track=tracks[0];
+ if(track.mode==="showing"){track.mode="disabled";button.textContent="Subtitles: OFF";}
+ else{track.mode="showing";button.textContent="Subtitles: ON";}
+}
 
- if(track.mode==="showing"){
-  track.mode="disabled";
-  button.textContent="Subtitles: OFF";
- }else{
-  track.mode="showing";
-  button.textContent="Subtitles: ON";
- }
- }
 function showYouTubePlayer(id){
  const video=document.getElementById("video");
  const frame=document.getElementById("youtubeFrame");
  video.pause();
  document.getElementById("subtitleToggle").style.display="none";
- video.removeAttribute("src");
- video.load();
- video.style.display="none";
+ video.removeAttribute("src");video.load();video.style.display="none";
  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0&playsinline=1";
  frame.style.display="block";
-
  document.getElementById("rewindButton").style.display="none";
  document.getElementById("forwardButton").style.display="none";
  document.getElementById("downloadButton").style.display="none";
@@ -686,24 +674,14 @@ function seekVideo(seconds){
  video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+seconds));
 }
 
-/* Open a movie or series */
 async function openTitle(id){
  const item=allTitles.find(x=>x.id===id);
  if(!item)return;
-
- currentTitle=item;
- currentEpisode=null;
- allEpisodes=[];
- lastProgressSave=0;
-
+ currentTitle=item;currentEpisode=null;allEpisodes=[];lastProgressSave=0;
  const video=document.getElementById("video");
- video.pause();
- video.removeAttribute("src");
- video.load();
- video.style.display="block";
+ video.pause();video.removeAttribute("src");video.load();video.style.display="block";
  document.getElementById("youtubeFrame").src="about:blank";
  document.getElementById("youtubeFrame").style.display="none";
-
  document.getElementById("playerTitle").textContent=item.title;
  document.getElementById("playerDescription").textContent=item.description||"";
  document.getElementById("player").style.display="block";
@@ -711,15 +689,10 @@ async function openTitle(id){
  document.getElementById("rewindButton").style.display="inline-block";
  document.getElementById("forwardButton").style.display="inline-block";
 
- if(item.content_type==="series"){
-  await loadSeriesEpisodes(item);
-  return;
- }
-
+ if(item.content_type==="series"){await loadSeriesEpisodes(item);return;}
  document.getElementById("seriesEpisodes").style.display="none";
  document.getElementById("movieControls").style.display="flex";
  document.getElementById("playerNote").style.display="block";
-
  const qualities=getVideoQualities(item);
  if(!qualities.length){
   document.getElementById("video").style.display="none";
@@ -727,192 +700,118 @@ async function openTitle(id){
   alert("This title does not have a direct video link yet.");
   return;
  }
-
  const qualitySelect=document.getElementById("qualitySelect");
- qualitySelect.innerHTML=qualities.map(q=>
-  `<option value="${escapeHTML(q.label)}">${escapeHTML(q.label)}</option>`
- ).join("");
- const selected=qualities[0];
- qualitySelect.value=selected.label;
- showMP4Player(selected.url);
+ qualitySelect.innerHTML=qualities.map(q=>`<option value="${escapeHTML(q.label)}">${escapeHTML(q.label)}</option>`).join("");
+ const selected=qualities[0];qualitySelect.value=selected.label;showMP4Player(selected.url);
 
  if(currentUser){
-  const {data}=await db.from("watch_progress")
-   .select("position_seconds").eq("user_id",currentUser.id)
-   .eq("title_id",item.id).maybeSingle();
+  const {data}=await db.from("watch_progress").select("position_seconds")
+   .eq("user_id",currentUser.id).eq("title_id",item.id).maybeSingle();
   if(data&&data.position_seconds>0){
    video.addEventListener("loadedmetadata",function restore(){
-    if(Number.isFinite(video.duration)){
-     video.currentTime=Math.min(data.position_seconds,video.duration);
-    }
+    if(Number.isFinite(video.duration))video.currentTime=Math.min(data.position_seconds,video.duration);
    },{once:true});
   }
  }
 }
 
-/* Load episodes belonging to the selected series */
 async function loadSeriesEpisodes(series){
  document.getElementById("movieControls").style.display="none";
  document.getElementById("seriesEpisodes").style.display="block";
  document.getElementById("playerNote").style.display="none";
- document.getElementById("episodeList").innerHTML=
-  '<p class="message">Loading episodes...</p>';
+ document.getElementById("episodeList").innerHTML='<p class="message">Loading episodes...</p>';
  document.getElementById("episodeNow").textContent="";
-
- const {data,error}=await db.from("episodes")
-  .select("*")
-  .eq("series_id",series.id)
-  .order("season_number",{ascending:true})
-  .order("episode_number",{ascending:true});
-
+ const {data,error}=await db.from("episodes").select("*").eq("series_id",series.id)
+  .order("season_number",{ascending:true}).order("episode_number",{ascending:true});
  if(error){
-  document.getElementById("episodeList").innerHTML=
-   '<p class="message">Unable to load episodes: '+escapeHTML(error.message)+'</p>';
-  console.error(error);
-  return;
+  document.getElementById("episodeList").innerHTML='<p class="message">Unable to load episodes: '+escapeHTML(error.message)+'</p>';
+  console.error(error);return;
  }
-
  allEpisodes=data||[];
-
  if(!allEpisodes.length){
-  document.getElementById("episodeList").innerHTML=
-   '<p class="message">No episodes have been added to this series yet.</p>';
-  document.getElementById("seasonSelect").innerHTML="";
-  return;
+  document.getElementById("episodeList").innerHTML='<p class="message">No episodes have been added to this series yet.</p>';
+  document.getElementById("seasonSelect").innerHTML="";return;
  }
-
  const seasons=[...new Set(allEpisodes.map(e=>Number(e.season_number)||1))].sort((a,b)=>a-b);
-
- document.getElementById("seasonSelect").innerHTML=seasons.map(season=>
-  `<option value="${season}">Season ${season}</option>`
- ).join("");
-
+ document.getElementById("seasonSelect").innerHTML=seasons.map(season=>`<option value="${season}">Season ${season}</option>`).join("");
  renderEpisodes();
 }
 
-/* Display episodes for selected season */
 function renderEpisodes(){
  const season=Number(document.getElementById("seasonSelect").value);
  const episodes=allEpisodes.filter(e=>(Number(e.season_number)||1)===season);
  const list=document.getElementById("episodeList");
-
- if(!episodes.length){
-  list.innerHTML='<p class="message">No episodes in this season.</p>';
-  return;
- }
-
+ if(!episodes.length){list.innerHTML='<p class="message">No episodes in this season.</p>';return;}
  list.innerHTML=episodes.map(episode=>{
   const episodeTitle=episode.title||("Episode "+episode.episode_number);
   const description=episode.description||"";
   const hasVideo=!!safeURL(episode.video_url)||!!youtubeID(episode.video_url);
-
-  return `<div class="episode-item">
-   <div>
-    <h4>Episode ${escapeHTML(episode.episode_number)}: ${escapeHTML(episodeTitle)}</h4>
-    <p>${escapeHTML(description)}</p>
-   </div>
-   <button ${hasVideo?"":"disabled"} style="${hasVideo?"":"opacity:.4;cursor:not-allowed"}"
-    onclick="playEpisode('${episode.id}')">
-    ${hasVideo?"Play":"Unavailable"}
-   </button>
-  </div>`;
+  return `<div class="episode-item"><div>
+   <h4>Episode ${escapeHTML(episode.episode_number)}: ${escapeHTML(episodeTitle)}</h4>
+   <p>${escapeHTML(description)}</p></div>
+   <button ${hasVideo?"":"disabled"} style="${hasVideo?"":"opacity:.4;cursor:not-allowed"}" onclick="playEpisode('${episode.id}')">
+   ${hasVideo?"Play":"Unavailable"}</button></div>`;
  }).join("");
 }
 
-/* Play a selected episode */
 function playEpisode(episodeId){
  const episode=allEpisodes.find(e=>e.id===episodeId);
  if(!episode)return;
-
  const url=safeURL(episode.video_url);
  const ytID=youtubeID(episode.video_url);
- if(!url&&!ytID){
-  alert("This episode does not have a valid video link yet.");
-  return;
- }
-
- currentEpisode=episode;
- lastProgressSave=0;
-
+ if(!url&&!ytID){alert("This episode does not have a valid video link yet.");return;}
+ currentEpisode=episode;lastProgressSave=0;
  const season=Number(episode.season_number)||1;
  const number=Number(episode.episode_number)||1;
  const episodeName=episode.title||("Episode "+number);
-
  document.getElementById("playerTitle").textContent=
-  currentTitle.title+" — S"+String(season).padStart(2,"0")+
-  "E"+String(number).padStart(2,"0");
-
+  currentTitle.title+" — S"+String(season).padStart(2,"0")+"E"+String(number).padStart(2,"0");
  document.getElementById("playerDescription").textContent=episode.description||"";
- document.getElementById("episodeNow").textContent=
-  "Now playing: Season "+season+", Episode "+number+" — "+episodeName;
-
+ document.getElementById("episodeNow").textContent="Now playing: Season "+season+", Episode "+number+" — "+episodeName;
  document.getElementById("movieControls").style.display="flex";
  document.getElementById("qualitySelect").style.display="none";
  document.querySelector('label[for="qualitySelect"]').style.display="none";
- document.getElementById("playerNote").textContent=
-  "Episode playback depends on the video source and its permissions.";
-
- if(ytID){
-  showYouTubePlayer(ytID);
- }else{
-  showMP4Player(url);
- }
+ document.getElementById("playerNote").textContent="Episode playback depends on the video source and its permissions.";
+ if(ytID)showYouTubePlayer(ytID);else showMP4Player(url);
 }
 
-/* Change quality for movies */
 function changeQuality(){
  if(!currentTitle||currentTitle.content_type==="series")return;
-
  const qualities=getVideoQualities(currentTitle);
  const selectedLabel=document.getElementById("qualitySelect").value;
  const selected=qualities.find(q=>q.label===selectedLabel);
  if(!selected)return;
-
  const video=document.getElementById("video");
  const position=video.currentTime||0;
  const wasPlaying=!video.paused;
  showMP4Player(selected.url,position,wasPlaying);
 }
 
-/* Save viewing progress under the parent movie or series */
 async function saveProgress(){
  if(!currentUser||!currentTitle)return;
-
  const video=document.getElementById("video");
- if(video.style.display==="none")return;
- if(!video.duration||!Number.isFinite(video.duration))return;
-
+ if(video.style.display==="none"||!video.duration||!Number.isFinite(video.duration))return;
  const now=Date.now();
  if(now-lastProgressSave<10000)return;
  lastProgressSave=now;
-
  const record={
-  user_id:currentUser.id,
-  title_id:currentTitle.id,
+  user_id:currentUser.id,title_id:currentTitle.id,
   position_seconds:Math.floor(video.currentTime),
   duration_seconds:Math.floor(video.duration),
   updated_at:new Date().toISOString()
  };
-
- const {error}=await db.from("watch_progress").upsert(record,{
-  onConflict:"user_id,title_id"
- });
+ const {error}=await db.from("watch_progress").upsert(record,{onConflict:"user_id,title_id"});
  if(error)console.error("Progress save failed:",error.message);
- }
- async function closePlayer(){
+}
+
+async function closePlayer(){
  const video=document.getElementById("video");
- await saveProgress();
- video.pause();
-  document.getElementById("subtitleToggle").style.display="none";
-document.getElementById("subtitleToggle").textContent="Subtitles: OFF";
- video.removeAttribute("src");
- video.load();
- video.style.display="block";
-
+ await saveProgress();video.pause();
+ document.getElementById("subtitleToggle").style.display="none";
+ document.getElementById("subtitleToggle").textContent="Subtitles: OFF";
+ video.removeAttribute("src");video.load();video.style.display="block";
  const frame=document.getElementById("youtubeFrame");
- frame.src="about:blank";
- frame.style.display="none";
-
+ frame.src="about:blank";frame.style.display="none";
  document.getElementById("player").style.display="none";
  document.getElementById("downloadButton").removeAttribute("href");
  document.getElementById("downloadButton").style.display="inline-block";
@@ -921,11 +820,7 @@ document.getElementById("subtitleToggle").textContent="Subtitles: OFF";
  document.getElementById("seriesEpisodes").style.display="none";
  document.getElementById("movieControls").style.display="flex";
  document.getElementById("playerNote").style.display="block";
-
- currentTitle=null;
- currentEpisode=null;
- currentVideoURL="";
- allEpisodes=[];
+ currentTitle=null;currentEpisode=null;currentVideoURL="";allEpisodes=[];
  await loadPersonalSections();
 }
 
@@ -935,38 +830,32 @@ document.getElementById("video").addEventListener("pause",saveProgress);
 db.auth.onAuthStateChange(async(event,session)=>{
  currentUser=session?session.user:null;
  const button=document.getElementById("accountButton");
-
- if(currentUser){
-  button.textContent="Logout";
-  button.onclick=logoutViewer;
- }else{
-  button.textContent="Login / Register";
-  button.onclick=showAuth;
- }
+ if(currentUser){button.textContent="Logout";button.onclick=logoutViewer;}
+ else{button.textContent="Login / Register";button.onclick=showAuth;}
  await loadPersonalSections();
 });
 
 async function startApp(){
- await loadTitles();
+ await Promise.all([loadTitles(),loadTMDBDiscoveries()]);
  const {data}=await db.auth.getSession();
  currentUser=data.session?data.session.user:null;
-
  if(currentUser){
   document.getElementById("accountButton").textContent="Logout";
   document.getElementById("accountButton").onclick=logoutViewer;
  }
  await loadPersonalSections();
- }
- startApp();
-</script>
- <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
-      .then(() => console.log("ORVEX service worker registered"))
-      .catch(error => console.error("Service worker error:", error));
-  });
 }
- </script>
+startApp();
+</script>
+
+<script>
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/sw.js")
+   .then(()=>console.log("ORVEX service worker registered"))
+   .catch(error=>console.error("Service worker error:",error));
+ });
+}
+</script>
 </body>
 </html>

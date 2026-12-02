@@ -410,12 +410,14 @@
               id: item.identifier
             });
 
-            if (!isEligible(details)) return null;
+                        const film = details.film || details;
 
-            const file = getPlayableFile(details);
+            if (!isEligible(film)) return null;
+
+            const file = getPlayableFile(film);
             if (!file || !getFileURL(file, item.identifier)) return null;
 
-            return { item, details };
+            return { item, details: film };
           } catch (error) {
             return null;
           }
